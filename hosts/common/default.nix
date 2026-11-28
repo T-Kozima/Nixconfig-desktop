@@ -25,10 +25,7 @@
     shell = pkgs.fish;
   };
 
-  users.users.kojimatakumi = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" "docker" ];
-  };
+
 
   programs.fish.enable = true;
 
