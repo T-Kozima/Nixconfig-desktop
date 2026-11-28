@@ -3,6 +3,7 @@
   imports = [
     ./packages.nix
     ./programs.nix
+    ./common/neovim.nix
   ];
 
   # ユーザー基本設定
@@ -13,7 +14,7 @@
 
   home.sessionVariables = {
     FLAKE = "/home/chronotokei/dotfiles";
-    EDITOR = "zed-editor";
+    EDITOR = "nvim";
     LANG = "ja_JP.UTF-8";
   };
 

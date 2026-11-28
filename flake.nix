@@ -18,11 +18,22 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # WSL 向け（hosts/wsl だけが使う。デスクトップ構成には影響しない）
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
     let
-      mkHost = { hostPath, system ? "x86_64-linux" }:
+      mkHost =
+        { hostPath
+        , system ? "x86_64-linux"
+        , user ? "chronotokei"
+        , homePath ? ./home/home.nix
+        }:
         nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = { inherit inputs; };
@@ -32,7 +43,7 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.users.chronotokei = import ./home/home.nix;
+              home-manager.users.${user} = import homePath;
             }
           ];
         };
@@ -47,6 +58,22 @@
         # ThinkPad E14 Gen 8 (Ryzen AI 7 345 / JIS / Win デュアルブート)
         thinkpad-e14 = mkHost {
           hostPath = ./hosts/thinkpad-e14/default.nix;
+        };
+
+        # WSL 用。WSL 内の `uname -m` に合わせて選ぶ
+        #   x86_64  -> .#wsl-x86_64
+        #   aarch64 -> .#wsl-aarch64 (Snapdragon 搭載 PC など)
+        wsl-x86_64 = mkHost {
+          system = "x86_64-linux";
+          hostPath = ./hosts/wsl/default.nix;
+          user = "nixos";
+          homePath = ./home/wsl.nix;
+        };
+        wsl-aarch64 = mkHost {
+          system = "aarch64-linux";
+          hostPath = ./hosts/wsl/default.nix;
+          user = "nixos";
+          homePath = ./home/wsl.nix;
         };
       };
     };
