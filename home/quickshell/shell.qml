@@ -383,7 +383,7 @@ Scope {
 
             // Icon theme names of the favorite apps
             readonly property var apps: [
-                { icon: "floorp", cmd: "floorp" },
+                { icon: "zen-browser", cmd: "zen" },
                 { icon: "alacritty", cmd: "alacritty" },
                 { icon: "utilities-terminal", cmd: "foot" },
                 { icon: "zed", cmd: "zed" },

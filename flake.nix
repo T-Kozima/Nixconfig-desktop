@@ -1,42 +1,53 @@
 {
   description = "Chrono's NixOS Flake";
 
-  # 💡 1. Home Manager の入力（Inputs）を追加します
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # 👈 ここを追加
-    home-manager = {
-      url = "github:nix-community/home-manager";
+    zen-browser = {
+      url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  # 💡 2. 引数（Outputs）に home-manager を受け取ります
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    nixosConfigurations = {
-      # 👇 ここは今動いているマシンのホスト名（おそらく "nixos"）に合わせます
-      nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
+  outputs = { self, nixpkgs, home-manager, ... }@inputs:
+    let
+      mkHost = { hostPath, system ? "x86_64-linux" }:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+          modules = [
+            hostPath
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.users.chronotokei = import ./home/home.nix;
+            }
+          ];
+        };
+    in
+    {
+      nixosConfigurations = {
+        # 現在のデスクトップPC
+        nixos = mkHost {
+          hostPath = ./hosts/nixos/default.nix;
+        };
 
-        modules = [
-          ./hosts/nixos/default.nix
-          ./noctalia.nix
-          # 💡 3. ここで Home Manager のモジュールをシステムに合体させます！
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            # 👇 Chronoさん専用の home.nix を読み込む配線
-            home-manager.users.chronotokei = import ./home/home.nix;
-          }
-        ];
+        # ThinkPad E14 Gen 8 (Ryzen AI 7 345 / JIS / Win デュアルブート)
+        thinkpad-e14 = mkHost {
+          hostPath = ./hosts/thinkpad-e14/default.nix;
+        };
       };
     };
-  };
 }

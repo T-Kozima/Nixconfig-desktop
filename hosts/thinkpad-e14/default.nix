@@ -1,0 +1,28 @@
+{ config, lib, ... }:
+{
+  imports = [
+    ./hardware-configuration.nix
+    ../common/default.nix
+    ../../modules/nixos/laptop.nix
+  ];
+
+  networking.hostName = "thinkpad-e14";
+
+  # AMD Ryzen AI 7 345 (Krackan Point) 向け設定
+  boot.kernelModules = [ "kvm-amd" ];
+  boot.initrd.kernelModules = [ "amdgpu" ];
+  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  # Windows デュアルブート時の時刻ズレ (9時間) 対策
+  # ※ Windows 側で RealTimeIsUniversal=1 を設定する場合は false に戻す
+  time.hardwareClockInLocalTime = true;
+
+  # 同一 SSD で Windows と同じ EFI パーティション (/boot) を共有していれば、
+  # systemd-boot が Windows Boot Manager を自動検出します。
+  # 将来 2 枚目の SSD へ NixOS を移行する際は、hardware-configuration.nix を再生成して
+  # 差し替えてください。
+}

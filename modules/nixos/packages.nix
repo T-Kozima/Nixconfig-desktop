@@ -1,52 +1,44 @@
-{ pkgs, ...}:
+{ inputs, pkgs, ... }:
 {
- programs.nix-ld.enable = true;
- environment.systemPackages = with pkgs; [
-   wget
-   blueman
-   gh
-   docker-compose
-   vscode.fhs
-   wireshark
-   neovim
-   gnumake
-   automake
-   cmake
-   gcc
-   gdb
-   nodejs
-   tilix
-   fzf
-   direnv
-   gnupg
-   mpd
-   htop
-   ripgrep
-   fd
-   jq
-   bat
-   eza
-   zoxide
-   tmux
-   rustup
-   btop
-   unzip
-   tree
-   curl
-   awww
-   alacritty
-   (pkgs.catppuccin-sddm.override {
-     flavor = "mocha";
-     accent = "mauve";
-     font = "Noto Sans";
-     fontSize = "9";
-     background = "${../../wallpapers/walls-catppuccin-mocha/3d-model.jpg}";
+  programs.nix-ld.enable = true;
 
-     loginBackground = true;
-   })
-   vanilla-dmz
-   kitty
- ];
+  environment.systemPackages = with pkgs; [
+    # 開発ツール・コンパイラ
+    automake
+    cmake
+    docker-compose
+    gcc
+    gdb
+    gh
+    gnumake
+    neovim
+    nodejs
+    rustup
+    vscode.fhs
 
+    # CLI ユーティリティ
+    bat
+    btop
+    curl
+    direnv
+    eza
+    fd
+    fzf
+    gnupg
+    htop
+    jq
+    mpd
+    ripgrep
+    tmux
+    tree
+    unzip
+    wget
+    wireshark
+    zoxide
 
+    # ターミナル・ブラウザ
+    kitty
+    tilix
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
 }

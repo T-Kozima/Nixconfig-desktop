@@ -1,18 +1,20 @@
 { ... }:
 {
-
-  #Nix settings
   nix.settings = {
-  	experimental-features = [ "nix-command" "flakes" ];
-	auto-optimise-store = true;
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
   };
 
-  # garbage collection
   nix.gc = {
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 30d";
   };
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "electron-39.8.10"
+    ];
+  };
 }
