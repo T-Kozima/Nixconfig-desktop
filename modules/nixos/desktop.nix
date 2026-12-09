@@ -85,4 +85,22 @@
       loginBackground = true;
     })
   ];
+
+  # Polkit の有効化と、wheel グループによる指紋管理権限の許可
+    security.polkit.enable = true;
+
+    # Niri 起動時に Polkit 認証エージェント（パスワードダイアログ）を常駐させる
+    systemd.user.services.polkit-gnome-authentication-agent-1 = {
+      description = "polkit-gnome-authentication-agent-1";
+      wantedBy = [ "graphical-session.target" ];
+      wants = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        Type = "simple";
+        ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+        Restart = "on-failure";
+        RestartSec = 1;
+        TimeoutStopSec = 10;
+      };
+    };
 }

@@ -34,6 +34,29 @@
     HandleLidSwitchDocked = "ignore";
   };
 
+  services.fprintd.enable = true;
+  nixpkgs.overlays = [
+      (final: prev: {
+        libfprint = prev.libfprint.overrideAttrs (old: {
+          version = "1.94.10-git";
+          src = prev.fetchFromGitLab {
+            domain = "gitlab.freedesktop.org";
+            owner = "libfprint";
+            repo = "libfprint";
+            rev = "e7d5dff00aec813df43ed8d13dcd5b5e6ee1ca9b";
+            sha256 = "0gc407mrhk2sf2dcnsnhnvz6l9i9x4k58cwzk76kybh0v1f1d15l";
+          };
+          # 仮想デバイスエミュレータのテストによるタイムアウト防止
+          doCheck = false;
+        });
+      })
+    ];
+  security.pam.services = {
+    sudo.fprintAuth = true;
+    swaylock.fprintAuth = true;
+    sddm.fprintAuth = true;
+  };
+
   # 指紋リーダー搭載モデルの場合は以下を有効化
   # services.fprintd.enable = true;
 }
