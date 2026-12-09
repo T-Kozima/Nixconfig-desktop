@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -16,6 +16,11 @@
     enable = true;
     enable32Bit = true;
   };
+ 
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  services.xserver.videoDrivers = ["amdgpu"];
+  hardware.enableRedistributableFirmware = true;
 
   # Windows デュアルブート時の時刻ズレ (9時間) 対策
   # ※ Windows 側で RealTimeIsUniversal=1 を設定する場合は false に戻す
