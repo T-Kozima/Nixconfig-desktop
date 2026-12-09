@@ -86,7 +86,7 @@ spawn-at-startup "systemctl" "--user" "import-environment" "WAYLAND_DISPLAY"
 spawn-at-startup "systemctl" "--user" "restart" "xdg-desktop-portal.service"
 spawn-at-startup "systemctl" "--user" "restart" "xdg-desktop-portal-hyprland.service"
 spawn-at-startup "awww-daemon"
-spawn-at-startup "sh" "-c" "sleep 2 && ~/dotfiles/home/slideshow.fish"
+spawn-at-startup "wallpaper-slideshow"
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
@@ -236,6 +236,10 @@ layout {
 }
 
 layer-rule {
+    match namespace="^awww-daemon$"
+    place-within-backdrop true
+}
+layer-rule {
     match namespace="^noctalia-overview"
     place-within-backdrop true
 }
@@ -254,6 +258,7 @@ layer-rule {
 }
 
 overview {
+    backdrop-color "#1a1b26"
     workspace-shadow {
         off
     }

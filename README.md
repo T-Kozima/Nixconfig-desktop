@@ -37,11 +37,13 @@ dotfiles/
 │
 └── home/                              # ユーザー環境（Home Manager）
     ├── home.nix                       # デスクトップ / ThinkPad 用ユーザー設定（環境変数・GTK/Qt テーマ・XDG）
-    ├── packages.nix                   # ユーザー用アプリ・ツール一覧（日常的に一番触る場所）
+    ├── packages.nix                   # ユーザー用アプリ・ツール一覧（壁紙スライドショー含む）
     ├── programs.nix                   # fish / starship / alacritty / foot / fuzzel の詳細設定
+    ├── noctalia.nix                   # Noctalia Shell の Home Manager 設定
+    ├── noctalia/settings.json         # Noctalia Shell 設定本体（デスクトップ / ThinkPad 共通）
     ├── niri.kdl                       # Niri のキーバインド・ウィンドウ・出力設定
     ├── quickshell/                    # Quickshell の QML 設定
-    ├── slideshow.fish                 # 壁紙スライドショースクリプト
+    ├── slideshow.fish                 # 壁紙スライドショースクリプト（手動実行用）
     ├── wsl.nix                        # WSL 用のユーザー環境設定
     └── common/                        # デスクトップ＆WSL 共通のユーザー設定
         ├── neovim.nix                 # Neovim のシンボリックリンク設定

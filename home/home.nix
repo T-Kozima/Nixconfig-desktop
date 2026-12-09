@@ -3,6 +3,7 @@
   imports = [
     ./packages.nix
     ./programs.nix
+    ./noctalia.nix
     ./common/neovim.nix
   ];
 
