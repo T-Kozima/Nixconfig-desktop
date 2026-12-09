@@ -14,19 +14,21 @@
   };
 
   # XDG Desktop Portal
+  # Niri 標準の gnome ポータル（画面共有等）を使いつつ、
+  # FileChooser は Nautilus 不要の gtk ポータルを明示指定してフリーズを防ぐ
   xdg.portal = {
     enable = true;
     extraPortals = [
-      pkgs.xdg-desktop-portal-hyprland
+      pkgs.xdg-desktop-portal-gnome
       pkgs.xdg-desktop-portal-gtk
     ];
     config = {
       niri = {
-        default = lib.mkForce [ "hyprland" "gtk" ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "hyprland" ];
+        default = lib.mkForce [ "gnome" "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "gtk" ];
       };
       common = {
-        default = [ "hyprland" "gtk" ];
+        default = [ "gtk" ];
       };
     };
   };

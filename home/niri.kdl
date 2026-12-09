@@ -75,6 +75,7 @@ environment {
     "QT_QPA_PLATFORM" "wayland"
     "GDK_BACKEND" "wayland"
     "QT_QPA_PLATFORMTHEME" ""
+    "ELECTRON_OZONE_PLATFORM_HINT" "auto"
 }
 
 // 自動起動はシンプルなままでOKです
@@ -82,9 +83,9 @@ environment {
 spawn-at-startup "noctalia-shell"
 //startup settings
 spawn-at-startup "fcitx5" "-d"
-spawn-at-startup "systemctl" "--user" "import-environment" "WAYLAND_DISPLAY"
+spawn-at-startup "systemctl" "--user" "import-environment" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
 spawn-at-startup "systemctl" "--user" "restart" "xdg-desktop-portal.service"
-spawn-at-startup "systemctl" "--user" "restart" "xdg-desktop-portal-hyprland.service"
+spawn-at-startup "systemctl" "--user" "restart" "xdg-desktop-portal-gtk.service"
 spawn-at-startup "awww-daemon"
 spawn-at-startup "wallpaper-slideshow"
 // You can configure outputs by their name, which you can find
