@@ -17,4 +17,6 @@
       "electron-39.8.10"
     ];
   };
+
+  programs.nix-ld.enable = true;
 }

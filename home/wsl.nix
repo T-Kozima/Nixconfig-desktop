@@ -2,7 +2,10 @@
 
 # WSL 用の home-manager 設定。デスクトップ用 home/home.nix（niri・GTK など）は使わない。
 {
-  imports = [ ./common/neovim.nix ];
+  imports = [
+    ./common/neovim.nix
+    ./common/packages.nix
+  ];
 
   home.username = "nixos";
   home.homeDirectory = "/home/nixos";
@@ -14,17 +17,6 @@
     LANG = "ja_JP.UTF-8";
     FLAKE = "/home/nixos/nixconfig-desktop";
   };
-
-  home.packages = with pkgs; [
-    nh
-    nix-output-monitor
-    nix-tree
-    comma
-    fastfetch
-    lazygit
-    ghq
-    ncdu
-  ];
 
   programs.fish = {
     enable = true;

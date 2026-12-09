@@ -6,7 +6,6 @@
     ../../modules/nixos/i18n.nix
     ../../modules/nixos/bluetooth.nix
     ../../modules/nixos/desktop.nix
-    ../../modules/nixos/packages.nix
   ];
 
   # ブートローダー設定 (systemd-boot)
@@ -21,13 +20,15 @@
   # ユーザー設定
   users.users.chronotokei = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "docker" "bluetooth" "networkmanager" "audio" "video" ];
+    extraGroups = [ "wheel" "docker" "bluetooth" "networkmanager" "audio" "video" "wireshark" ];
     shell = pkgs.fish;
   };
 
-
-
   programs.fish.enable = true;
+  programs.wireshark = {
+    enable = true;
+    package = pkgs.wireshark;
+  };
 
   # キーボード配列 (JIS 共通)
   services.xserver = {

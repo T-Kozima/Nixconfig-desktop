@@ -25,19 +25,17 @@ dotfiles/
 │       └── default.nix                # GUI 不要の WSL 用ホスト設定
 │
 ├── modules/nixos/                     # 再利用する OS 機能ごとの部品
-│   ├── nix.nix                        # Flake 設定・自動 GC・allowUnfree 等
+│   ├── nix.nix                        # Flake 設定・自動 GC・allowUnfree・nix-ld 等
 │   ├── i18n.nix                       # タイムゾーン・日本語・fcitx5 (Mozc)
 │   ├── docker.nix                     # Docker 有効化
 │   ├── bluetooth.nix                  # Bluetooth・blueman 設定
 │   ├── desktop.nix                    # Niri・SDDM・Noctalia・フォント・Portal・swaylock PAM
 │   ├── laptop.nix                     # ノート PC 向け（NetworkManager・TLP 80% 上限・upower・fwupd・蓋動作）
-│   ├── packages.nix                   # デスクトップ / ThinkPad 共通のシステムパッケージ
-│   ├── packages-cli.nix               # WSL 向け CLI のみのパッケージ
-│   └── wsl.nix                        # WSL 固有のサービス・fish エイリアス
+│   └── wsl.nix                        # WSL 固有のサービス・fish 設定
 │
 └── home/                              # ユーザー環境（Home Manager）
     ├── home.nix                       # デスクトップ / ThinkPad 用ユーザー設定（環境変数・GTK/Qt テーマ・XDG）
-    ├── packages.nix                   # ユーザー用アプリ・ツール一覧（壁紙スライドショー含む）
+    ├── packages.nix                   # デスクトップ専用の GUI アプリ・Wayland ツール（壁紙スクリプト含む）
     ├── programs.nix                   # fish / starship / alacritty / foot / fuzzel の詳細設定
     ├── noctalia.nix                   # Noctalia Shell の Home Manager 設定
     ├── noctalia/settings.json         # Noctalia Shell 設定本体（デスクトップ / ThinkPad 共通）
@@ -46,6 +44,7 @@ dotfiles/
     ├── slideshow.fish                 # 壁紙スライドショースクリプト（手動実行用）
     ├── wsl.nix                        # WSL 用のユーザー環境設定
     └── common/                        # デスクトップ＆WSL 共通のユーザー設定
+        ├── packages.nix               # デスクトップ＆WSL 共通の CLI・開発ツール
         ├── neovim.nix                 # Neovim のシンボリックリンク設定
         └── nvim/init.lua              # Neovim 設定本体（保存即反映）
 ```
@@ -54,8 +53,8 @@ dotfiles/
 
 | やりたいこと | 編集するファイル |
 | :--- | :--- |
-| 普段使うアプリ・GUI ツール・CLI を入れたい | `home/packages.nix`（迷ったら基本ここ） |
-| コンパイラやシステム全体で使うツールを入れたい | `modules/nixos/packages.nix`（WSL 用は `modules/nixos/packages-cli.nix`） |
+| デスクトップ用の GUI アプリ・Wayland ツールを入れたい | `home/packages.nix` |
+| CLI・開発ツール（デスクトップ＆WSL 共通）を入れたい | `home/common/packages.nix` |
 | fish / starship / alacritty / foot / fuzzel の設定を変えたい | `home/programs.nix` |
 | GTK / Qt テーマ・環境変数（`EDITOR` 等）を変えたい | `home/home.nix` |
 | Niri のキーバインド・倍率・タッチパッド・TrackPoint を調整したい | `home/niri.kdl` |

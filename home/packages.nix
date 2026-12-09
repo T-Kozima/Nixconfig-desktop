@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 let
   storeWallpapersDir = "${../wallpapers/walls-catppuccin-mocha}";
 
@@ -49,16 +49,20 @@ in
     # デスクトップ・Wayland ユーティリティ
     brightnessctl
     hyprpicker
+    mpd
     pamixer
+    pavucontrol
     playerctl
     quickshell
     qt6.qtdeclarative
     qt6.qtsvg
     qt6.qtwayland
     randomWallpaper
+    satty
     swaylock
     wallpaperSlideshow
     wbg
+    wl-clipboard
 
     # ファイルマネージャ
     file-roller
@@ -67,24 +71,32 @@ in
     thunar-volman
     tumbler
 
-    # アプリケーション
-    bitwarden-desktop
+    # ターミナル・ブラウザ・エディタ
     floorp-bin
+    kitty
+    tilix
+    vscode.fhs
+    zed-editor
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+    # ビューア・メディア
+    kdePackages.okular
+    loupe
+    mpv
+
+    # ドキュメント・図表・研究
+    drawio
+    inkscape
+    libreoffice-fresh
+    pdfarranger
+    zotero
+
+    # アプリケーション・コミュニケーション
+    bitwarden-desktop
     obsidian
     pinentry-gnome3
     rbw
     rofi-rbw-wayland
-    zed-editor
-
-    # Git / Nix / CLI ツール
-    comma
-    fastfetch
-    ghq
-    git
-    lazygit
-    ncdu
-    nh
-    nix-output-monitor
-    nix-tree
+    vesktop
   ];
 }

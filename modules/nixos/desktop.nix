@@ -86,6 +86,18 @@
     })
   ];
 
+  # Thunar の USB 自動マウント・ゴミ箱・リモート FS サポート
+  services.gvfs.enable = true;
+  services.udisks2.enable = true;
+
+  # 印刷 (CUPS) とネットワークプリンタ自動検出 (Avahi / mDNS)
+  services.printing.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
   # Polkit の有効化と、wheel グループによる指紋管理権限の許可
     security.polkit.enable = true;
 

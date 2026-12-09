@@ -1,10 +1,11 @@
 { config, pkgs, ... }:
 {
   imports = [
+    ./common/neovim.nix
+    ./common/packages.nix
     ./packages.nix
     ./programs.nix
     ./noctalia.nix
-    ./common/neovim.nix
   ];
 
   # ユーザー基本設定

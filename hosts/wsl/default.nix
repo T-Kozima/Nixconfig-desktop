@@ -8,7 +8,6 @@
     ../../modules/nixos/nix.nix
     ../../modules/nixos/docker.nix
     ../../modules/nixos/wsl.nix
-    ../../modules/nixos/packages-cli.nix
   ];
 
   networking.hostName = "nixos-wsl";
