@@ -26,6 +26,11 @@
   # ※ Windows 側で RealTimeIsUniversal=1 を設定する場合は false に戻す
   time.hardwareClockInLocalTime = true;
 
+  # ThinkPad 専用パッケージ（Antigravity IDE・FHS 環境版）
+  environment.systemPackages = with pkgs; [
+    antigravity-fhs
+  ];
+
   # 同一 SSD で Windows と同じ EFI パーティション (/boot) を共有していれば、
   # systemd-boot が Windows Boot Manager を自動検出します。
   # 将来 2 枚目の SSD へ NixOS を移行する際は、hardware-configuration.nix を再生成して
