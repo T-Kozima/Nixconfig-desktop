@@ -6,6 +6,9 @@
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
 input {
+    // 電源ボタンでスリープ復帰した直後に Niri が再サスペンドしてしまうループを防止
+    disable-power-key-handling
+
     keyboard {
         xkb {
             // You can set rules, model, layout, variant and options.

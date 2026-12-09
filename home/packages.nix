@@ -92,7 +92,7 @@ in
     zotero
 
     # アプリケーション・コミュニケーション
-    bitwarden-desktop
+    # ※ bitwarden-desktop は Polkit ポリシーを展開するため modules/nixos/desktop.nix 側で導入
     obsidian
     pinentry-gnome3
     rbw

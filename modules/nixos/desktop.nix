@@ -71,8 +71,10 @@
     noto-fonts-cjk-serif
   ];
 
-  # デスクトップシェル・テーマ関連パッケージ
+  # デスクトップシェル・テーマ・Polkit 連携が必要なパッケージ
   environment.systemPackages = with pkgs; [
+    # Polkit ポリシー (com.bitwarden.Bitwarden.policy) を /run/current-system/sw/share/polkit-1/actions へ展開するためシステム側で導入
+    bitwarden-desktop
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     awww
     vanilla-dmz
