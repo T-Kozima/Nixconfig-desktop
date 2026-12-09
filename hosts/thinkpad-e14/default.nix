@@ -1,4 +1,10 @@
-{ config, lib, pkgs, ... }:
+{ config, inputs, lib, pkgs, ... }:
+let
+  pkgsAntigravity = import inputs.nixpkgs-antigravity {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -26,9 +32,9 @@
   # ※ Windows 側で RealTimeIsUniversal=1 を設定する場合は false に戻す
   time.hardwareClockInLocalTime = true;
 
-  # ThinkPad 専用パッケージ（Antigravity IDE・FHS 環境版）
-  environment.systemPackages = with pkgs; [
-    antigravity-fhs
+  # ThinkPad 専用パッケージ（Antigravity IDE・FHS 環境版、最新 nixpkgs から取得）
+  environment.systemPackages = [
+    pkgsAntigravity.antigravity-ide-fhs
   ];
 
   # 同一 SSD で Windows と同じ EFI パーティション (/boot) を共有していれば、

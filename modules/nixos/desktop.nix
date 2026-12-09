@@ -7,6 +7,8 @@
 
   # swaylock でロック解除できるように PAM を設定
   security.pam.services.swaylock = { };
+  # SDDM ログイン時に gnome-keyring を自動アンロック（Electron アプリ等の鍵待ち防止）
+  security.pam.services.sddm.enableGnomeKeyring = true;
 
   environment.sessionVariables = {
     XDG_CURRENT_DESKTOP = "niri";
