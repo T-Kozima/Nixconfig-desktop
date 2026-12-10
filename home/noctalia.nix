@@ -1,7 +1,7 @@
 { inputs, lib, ... }:
 let
   baseSettings = builtins.fromJSON (builtins.readFile ./noctalia/settings.json);
-  wallpapersDir = "${../wallpapers/walls-catppuccin-mocha}";
+  wallpapersDir = "${../wallpapers}";
 in
 {
   imports = [
@@ -19,7 +19,7 @@ in
     package = null;
     settings = lib.recursiveUpdate baseSettings {
       general = {
-        avatarImage = "${wallpapersDir}/mage.jpg";
+        avatarImage = "";
       };
       wallpaper = {
         directory = wallpapersDir;

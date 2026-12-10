@@ -67,7 +67,7 @@
     name = "Zen Browser";
     genericName = "Web Browser";
     exec = "zen %U";
-    icon = "zen";
+    icon = "zen-browser";
     terminal = false;
     categories = [ "Network" "WebBrowser" ];
     mimeType = [

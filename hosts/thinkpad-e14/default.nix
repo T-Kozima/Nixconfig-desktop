@@ -33,8 +33,14 @@ in
   time.hardwareClockInLocalTime = true;
 
   # ThinkPad 専用パッケージ（Antigravity IDE・FHS 環境版、最新 nixpkgs から取得）
+  # ※ 1024x1024 は hicolor/index.theme の探索対象外のため 512x512 へもリンクしてランチャーで認識させる
   environment.systemPackages = [
     pkgsAntigravity.antigravity-ide-fhs
+    (pkgs.runCommand "antigravity-ide-icon-fix" { } ''
+      mkdir -p $out/share/icons/hicolor/512x512/apps
+      ln -s ${pkgsAntigravity.antigravity-ide-fhs}/share/icons/hicolor/1024x1024/apps/antigravity-ide.png \
+        $out/share/icons/hicolor/512x512/apps/antigravity-ide.png
+    '')
   ];
 
   # 同一 SSD で Windows と同じ EFI パーティション (/boot) を共有していれば、

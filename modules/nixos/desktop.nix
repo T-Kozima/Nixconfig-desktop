@@ -1,4 +1,72 @@
 { inputs, lib, pkgs, ... }:
+let
+  sddmTheme = (pkgs.sddm-astronaut.override {
+    embeddedTheme = "astronaut";
+    themeConfig = {
+      Font = "IBM Plex Sans";
+      FontSize = "12";
+      RoundCorners = "8";
+      HourFormat = "HH:mm";
+      DateFormat = "ddd, MMM dd";
+
+      Background = "Backgrounds/login.jpg";
+      DimBackground = "0.25";
+      DimBackgroundColor = "#101114";
+      CropBackground = "true";
+
+      HeaderTextColor = "#eceef2";
+      DateTextColor = "#a6adb9";
+      TimeTextColor = "#eceef2";
+
+      FormBackgroundColor = "#16171a";
+      BackgroundColor = "#101114";
+
+      LoginFieldBackgroundColor = "#1a1c21";
+      PasswordFieldBackgroundColor = "#1a1c21";
+      LoginFieldTextColor = "#eceef2";
+      PasswordFieldTextColor = "#eceef2";
+      UserIconColor = "#a6adb9";
+      PasswordIconColor = "#a6adb9";
+
+      PlaceholderTextColor = "#6f7582";
+      WarningColor = "#d9777f";
+
+      LoginButtonTextColor = "#101114";
+      LoginButtonBackgroundColor = "#e2e6ee";
+      SystemButtonsIconsColor = "#cfd4dc";
+      SessionButtonTextColor = "#cfd4dc";
+      VirtualKeyboardButtonTextColor = "#cfd4dc";
+
+      DropdownTextColor = "#eceef2";
+      DropdownSelectedBackgroundColor = "#252830";
+      DropdownBackgroundColor = "#16171a";
+
+      HighlightTextColor = "#101114";
+      HighlightBackgroundColor = "#e2e6ee";
+      HighlightBorderColor = "#e2e6ee";
+
+      HoverUserIconColor = "#e2e6ee";
+      HoverPasswordIconColor = "#e2e6ee";
+      HoverSystemButtonsIconsColor = "#ffffff";
+      HoverSessionButtonTextColor = "#ffffff";
+      HoverVirtualKeyboardButtonTextColor = "#ffffff";
+
+      PartialBlur = "true";
+      FullBlur = "false";
+      BlurMax = "32";
+      Blur = "1.5";
+      HaveFormBackground = "true";
+      FormPosition = "center";
+      HideVirtualKeyboard = "true";
+    };
+  }).overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      chmod -R u+w $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds
+      cp ${../../wallpapers/esther-jiao-B3FyeM21GdA-unsplash.jpg} \
+        $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/login.jpg
+    '';
+  });
+in
 {
   # Wayland / Niri セッション基盤
   programs.dconf.enable = true;
@@ -35,12 +103,13 @@
     };
   };
 
-  # ディスプレイマネージャ (SDDM・モノクロ寄りのダークテーマ)
+  # ディスプレイマネージャ (SDDM・Monochrome Slate カスタム sddm-astronaut)
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = false;
-    theme = "catppuccin-mocha-lavender";
+    theme = "sddm-astronaut-theme";
     package = pkgs.kdePackages.sddm;
+    extraPackages = [ sddmTheme ];
     settings = {
       Theme = {
         CursorTheme = "Bibata-Modern-Classic";
@@ -87,14 +156,7 @@
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     awww
     bibata-cursors
-    (catppuccin-sddm.override {
-      flavor = "mocha";
-      accent = "lavender";
-      font = "IBM Plex Sans";
-      fontSize = "9";
-      background = "${../../wallpapers/walls-catppuccin-mocha/dark-waves.jpg}";
-      loginBackground = true;
-    })
+    sddmTheme
   ];
 
   # Thunar の USB 自動マウント・ゴミ箱・リモート FS サポート

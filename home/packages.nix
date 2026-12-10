@@ -1,35 +1,18 @@
 { inputs, pkgs, config,  ... }:
 let
-  wallpapersSrc = ../wallpapers/walls-catppuccin-mocha;
-
-  # モノクロ・ダーク系テーマに馴染む厳選壁紙コレクション（11枚）
-  curatedWallpapersDir = pkgs.linkFarm "curated-dark-wallpapers" (
-    map (name: {
-      inherit name;
-      path = "${wallpapersSrc}/${name}";
-    }) [
-      "dark-waves.jpg"
-      "voxel-houses-monochrome.png"
-      "3d-model.jpg"
-      "ruins.jpg"
-      "foggy-city.jpg"
-      "dark-forest.jpg"
-      "night-forest-path.png"
-      "desolate-city.jpg"
-      "desolate-city-2.jpg"
-      "storm.jpg"
-      "cold-alley.png"
-    ]
-  );
+  storeWallpapersDir = "${../wallpapers}";
 
   randomWallpaper = pkgs.writeShellScriptBin "random-wallpaper" ''
-    WALLPAPER_DIR="${curatedWallpapersDir}"
-    SELECTED_IMG=$(${pkgs.findutils}/bin/find -L "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.png" \) | ${pkgs.coreutils}/bin/shuf -n 1)
+    WALLPAPER_DIR="${storeWallpapersDir}"
+    SELECTED_IMG=$(${pkgs.findutils}/bin/find -L "$WALLPAPER_DIR" -maxdepth 1 -type f \
+      \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
+      ! -name "tokyonight_macos.jpg" \
+      | ${pkgs.coreutils}/bin/shuf -n 1)
     exec ${pkgs.wbg}/bin/wbg "$SELECTED_IMG"
   '';
 
   wallpaperSlideshow = pkgs.writeShellScriptBin "wallpaper-slideshow" ''
-    WALLPAPER_DIR="${curatedWallpapersDir}"
+    WALLPAPER_DIR="${storeWallpapersDir}"
     INTERVAL=300
 
     # awww-daemon の起動完了を待つ（最大 10 秒）
@@ -43,6 +26,7 @@ let
     while true; do
       SELECTED_IMG=$(${pkgs.findutils}/bin/find -L "$WALLPAPER_DIR" -maxdepth 1 -type f \
         \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
+        ! -name "tokyonight_macos.jpg" \
         | ${pkgs.coreutils}/bin/shuf -n 1)
 
       if [ -n "$SELECTED_IMG" ]; then
@@ -54,6 +38,11 @@ let
 
       ${pkgs.coreutils}/bin/sleep "$INTERVAL"
     done
+  '';
+
+  geminiPwaIcon = pkgs.runCommand "gemini-pwa-icon" { } ''
+    mkdir -p $out/share/icons/hicolor/scalable/apps
+    cp ${./icons/gemini.svg} $out/share/icons/hicolor/scalable/apps/gemini-pwa.svg
   '';
 in
 {
@@ -112,13 +101,14 @@ in
     vesktop
     saber
     chromium
+    geminiPwaIcon
   ];
 
   xdg.desktopEntries.gemini-pwa = {
       name = "Gemini";
       genericName = "AI Assistant";
       exec = "${pkgs.chromium}/bin/chromium --app=https://gemini.google.com --user-data-dir=${config.home.homeDirectory}/.local/share/gemini-pwa --class=gemini-pwa";
-      icon = "${./icons/gemini.svg}";
+      icon = "gemini-pwa";
       terminal = false;
       categories = [ "Network" "WebBrowser" ];
       settings = {
