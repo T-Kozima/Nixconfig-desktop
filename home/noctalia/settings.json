@@ -42,20 +42,20 @@
     "bar": {
         "autoHideDelay": 500,
         "autoShowDelay": 150,
-        "backgroundOpacity": 0.4,
+        "backgroundOpacity": 0.78,
         "barType": "floating",
         "capsuleColorKey": "none",
         "capsuleOpacity": 0,
         "contentPadding": 2,
-        "density": "comfortable",
+        "density": "compact",
         "displayMode": "always_visible",
         "enableExclusionZoneInset": true,
-        "fontScale": 1,
-        "frameRadius": 12,
-        "frameThickness": 8,
+        "fontScale": 0.95,
+        "frameRadius": 8,
+        "frameThickness": 6,
         "hideOnOverview": false,
-        "marginHorizontal": 4,
-        "marginVertical": 4,
+        "marginHorizontal": 6,
+        "marginVertical": 6,
         "middleClickAction": "none",
         "middleClickCommand": "",
         "middleClickFollowMouse": false,
@@ -73,7 +73,7 @@
         ],
         "showCapsule": true,
         "showOnWorkspaceSwitch": true,
-        "showOutline": false,
+        "showOutline": true,
         "useSeparateOpacity": true,
         "widgetSpacing": 6,
         "widgets": {
@@ -91,7 +91,7 @@
                     "colorName": "primary",
                     "hideWhenIdle": false,
                     "id": "AudioVisualizer",
-                    "width": 200
+                    "width": 110
                 }
             ],
             "left": [
@@ -261,7 +261,7 @@
         "manualSunrise": "06:30",
         "manualSunset": "18:30",
         "monitorForColors": "",
-        "predefinedScheme": "Tokyo Night",
+        "predefinedScheme": "Monochrome-Slate",
         "schedulingMode": "off",
         "syncGsettings": true,
         "useWallpaperColors": false
@@ -442,7 +442,7 @@
         "animationSpeed": 1,
         "autoStartAuth": false,
         "avatarImage": "/home/chronotokei/dotfiles/wallpapers/walls-catppuccin-mocha/mage.jpg",
-        "boxRadiusRatio": 1,
+        "boxRadiusRatio": 0.65,
         "clockFormat": "hh\\nmm",
         "clockStyle": "custom",
         "compactLockScreen": false,
@@ -452,7 +452,7 @@
         "enableLockScreenMediaControls": false,
         "enableShadows": true,
         "forceBlackScreenCorners": false,
-        "iRadiusRatio": 1,
+        "iRadiusRatio": 0.65,
         "keybinds": {
             "keyDown": [
                 "Down"
@@ -486,7 +486,7 @@
         ],
         "lockScreenTint": 0,
         "passwordChars": false,
-        "radiusRatio": 1,
+        "radiusRatio": 0.65,
         "reverseScroll": false,
         "scaleRatio": 1,
         "screenRadiusRatio": 1,
@@ -712,12 +712,12 @@
         "enableUserTheming": false
     },
     "ui": {
-        "boxBorderEnabled": false,
-        "fontDefault": "Sans Serif",
+        "boxBorderEnabled": true,
+        "fontDefault": "Inter",
         "fontDefaultScale": 1,
-        "fontFixed": "monospace",
+        "fontFixed": "JetBrainsMono Nerd Font",
         "fontFixedScale": 1,
-        "panelBackgroundOpacity": 0.8,
+        "panelBackgroundOpacity": 0.88,
         "panelsAttachedToBar": true,
         "scrollbarAlwaysVisible": true,
         "settingsPanelMode": "centered",

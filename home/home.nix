@@ -20,20 +20,20 @@
     LANG = "ja_JP.UTF-8";
   };
 
-  # GTK / Qt / dconf テーマ設定
+  # GTK / Qt / dconf テーマ設定 (Monochrome Slate)
   gtk = {
     enable = true;
     theme = {
-      name = "TokyoNight-Dark";
-      package = pkgs.tokyonight-gtk-theme;
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
     };
     iconTheme = {
-      name = "WhiteSur-dark";
-      package = pkgs.whitesur-icon-theme;
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
     };
     cursorTheme = {
-      name = "WhiteSur-cursors";
-      package = pkgs.whitesur-cursors;
+      name = "Bibata-Modern-Classic";
+      package = pkgs.bibata-cursors;
       size = 24;
     };
     gtk3.extraConfig = {
@@ -55,7 +55,7 @@
 
   qt = {
     enable = true;
-    platformTheme.name = "gtk";
+    platformTheme.name = "gtk3";
     style.name = "adwaita-dark";
   };
 
@@ -67,7 +67,7 @@
     name = "Zen Browser";
     genericName = "Web Browser";
     exec = "zen %U";
-    icon = "zen-browser";
+    icon = "zen";
     terminal = false;
     categories = [ "Network" "WebBrowser" ];
     mimeType = [
@@ -78,5 +78,8 @@
       "x-scheme-handler/http"
       "x-scheme-handler/https"
     ];
+    settings = {
+      StartupWMClass = "zen";
+    };
   };
 }

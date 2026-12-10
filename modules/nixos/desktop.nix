@@ -35,15 +35,15 @@
     };
   };
 
-  # ディスプレイマネージャ (SDDM + Catppuccin Mocha)
+  # ディスプレイマネージャ (SDDM・モノクロ寄りのダークテーマ)
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = false;
-    theme = "catppuccin-mocha-mauve";
+    theme = "catppuccin-mocha-lavender";
     package = pkgs.kdePackages.sddm;
     settings = {
       Theme = {
-        CursorTheme = "Vanilla-DMZ";
+        CursorTheme = "Bibata-Modern-Classic";
       };
     };
   };
@@ -66,10 +66,19 @@
 
   # フォント
   fonts.packages = with pkgs; [
+    inter
+    ibm-plex
+    nerd-fonts.jetbrains-mono
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
   ];
+
+  fonts.fontconfig.defaultFonts = {
+    sansSerif = [ "Inter" "IBM Plex Sans JP" "Noto Sans CJK JP" ];
+    serif = [ "IBM Plex Serif" "Noto Serif CJK JP" ];
+    monospace = [ "JetBrainsMono Nerd Font" "IBM Plex Mono" "Noto Sans Mono CJK JP" ];
+  };
 
   # デスクトップシェル・テーマ・Polkit 連携が必要なパッケージ
   environment.systemPackages = with pkgs; [
@@ -77,13 +86,13 @@
     bitwarden-desktop
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     awww
-    vanilla-dmz
+    bibata-cursors
     (catppuccin-sddm.override {
       flavor = "mocha";
-      accent = "mauve";
-      font = "Noto Sans";
+      accent = "lavender";
+      font = "Inter";
       fontSize = "9";
-      background = "${../../wallpapers/walls-catppuccin-mocha/3d-model.jpg}";
+      background = "${../../wallpapers/walls-catppuccin-mocha/dark-waves.jpg}";
       loginBackground = true;
     })
   ];

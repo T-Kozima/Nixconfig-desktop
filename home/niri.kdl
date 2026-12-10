@@ -77,7 +77,7 @@ environment {
     // クォートで囲み、スペース区切りで値を指定します
     "QT_QPA_PLATFORM" "wayland"
     "GDK_BACKEND" "wayland"
-    "QT_QPA_PLATFORMTHEME" ""
+    "QT_QPA_PLATFORMTHEME" "gtk3"
     "ELECTRON_OZONE_PLATFORM_HINT" "auto"
 }
 
@@ -133,7 +133,7 @@ spawn-at-startup "wallpaper-slideshow"
 // https://niri-wm.github.io/niri/Configuration:-Layout
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 16
+    gaps 10
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -178,14 +178,13 @@ layout {
     // You can change how the focus ring looks.
     focus-ring {
         // How many logical pixels the ring extends out from the windows.
-        width 3
+        width 2
 
-        // Colors can be set in a variety of ways.
-        // We use a Tokyo Night style blue-to-purple gradient.
-        active-gradient from="#7aa2f7" to="#bb9af7" angle=45
+        // Monochrome Slate × Ice Silver: 控えめでシャープな単色枠
+        active-color "#c8ced8"
 
         // Color of the ring on inactive monitors.
-        inactive-color "#24283b"
+        inactive-color "#262930"
     }
 
     // You can also add a border. It's similar to the focus ring, but always visible.
@@ -212,17 +211,16 @@ layout {
         on
 
         // Softness controls the shadow blur radius.
-        softness 30
+        softness 18
 
         // Spread expands the shadow.
-        spread 5
+        spread 2
 
         // Offset moves the shadow relative to the window.
-        offset x=0 y=6
+        offset x=0 y=4
 
-        // You can also change the shadow color and opacity.
-        // macOS shadow style: dark, soft, slightly downward offset
-        color "#00000088"
+        // さりげない立体感だけ残す控えめな影
+        color "#00000055"
     }
 
     // Struts shrink the area occupied by windows, similarly to layer-shell panels.
@@ -262,7 +260,7 @@ layer-rule {
 }
 
 overview {
-    backdrop-color "#1a1b26"
+    backdrop-color "#0e0f12"
     workspace-shadow {
         off
     }
@@ -346,7 +344,7 @@ window-rule {
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 window-rule {
-    geometry-corner-radius 14
+    geometry-corner-radius 8
     clip-to-geometry true
 }
 window-rule {

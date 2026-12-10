@@ -1,22 +1,35 @@
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, config,  ... }:
 let
-  storeWallpapersDir = "${../wallpapers/walls-catppuccin-mocha}";
+  wallpapersSrc = ../wallpapers/walls-catppuccin-mocha;
+
+  # モノクロ・ダーク系テーマに馴染む厳選壁紙コレクション（11枚）
+  curatedWallpapersDir = pkgs.linkFarm "curated-dark-wallpapers" (
+    map (name: {
+      inherit name;
+      path = "${wallpapersSrc}/${name}";
+    }) [
+      "dark-waves.jpg"
+      "voxel-houses-monochrome.png"
+      "3d-model.jpg"
+      "ruins.jpg"
+      "foggy-city.jpg"
+      "dark-forest.jpg"
+      "night-forest-path.png"
+      "desolate-city.jpg"
+      "desolate-city-2.jpg"
+      "storm.jpg"
+      "cold-alley.png"
+    ]
+  );
 
   randomWallpaper = pkgs.writeShellScriptBin "random-wallpaper" ''
-    WALLPAPER_DIR="$HOME/dotfiles/wallpapers"
-    if [ ! -d "$WALLPAPER_DIR" ] || [ -z "$(ls -A "$WALLPAPER_DIR")" ]; then
-      WALLPAPER_DIR="${storeWallpapersDir}"
-    fi
-
-    SELECTED_IMG=$(${pkgs.findutils}/bin/find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" \) | ${pkgs.coreutils}/bin/shuf -n 1)
+    WALLPAPER_DIR="${curatedWallpapersDir}"
+    SELECTED_IMG=$(${pkgs.findutils}/bin/find -L "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname "*.jpg" -o -iname "*.png" \) | ${pkgs.coreutils}/bin/shuf -n 1)
     exec ${pkgs.wbg}/bin/wbg "$SELECTED_IMG"
   '';
 
   wallpaperSlideshow = pkgs.writeShellScriptBin "wallpaper-slideshow" ''
-    WALLPAPER_DIR="$HOME/dotfiles/wallpapers/walls-catppuccin-mocha"
-    if [ ! -d "$WALLPAPER_DIR" ]; then
-      WALLPAPER_DIR="${storeWallpapersDir}"
-    fi
+    WALLPAPER_DIR="${curatedWallpapersDir}"
     INTERVAL=300
 
     # awww-daemon の起動完了を待つ（最大 10 秒）
@@ -28,15 +41,14 @@ let
     done
 
     while true; do
-      SELECTED_IMG=$(${pkgs.findutils}/bin/find "$WALLPAPER_DIR" -maxdepth 1 -type f \
-        \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" -o -iname "*.gif" \) \
+      SELECTED_IMG=$(${pkgs.findutils}/bin/find -L "$WALLPAPER_DIR" -maxdepth 1 -type f \
+        \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
         | ${pkgs.coreutils}/bin/shuf -n 1)
 
       if [ -n "$SELECTED_IMG" ]; then
         ${pkgs.awww}/bin/awww img "$SELECTED_IMG" \
-          --transition-type grow \
-          --transition-pos 0.5,0.5 \
-          --transition-step 90 \
+          --transition-type fade \
+          --transition-duration 1.5 \
           --transition-fps 60
       fi
 
@@ -98,5 +110,19 @@ in
     rbw
     rofi-rbw-wayland
     vesktop
+    saber
+    chromium
   ];
+
+  xdg.desktopEntries.gemini-pwa = {
+      name = "Gemini";
+      genericName = "AI Assistant";
+      exec = "${pkgs.chromium}/bin/chromium --app=https://gemini.google.com --user-data-dir=${config.home.homeDirectory}/.local/share/gemini-pwa --class=gemini-pwa";
+      icon = "${./icons/gemini.svg}";
+      terminal = false;
+      categories = [ "Network" "WebBrowser" ];
+      settings = {
+        StartupWMClass = "gemini-pwa";
+      };
+    };
 }
