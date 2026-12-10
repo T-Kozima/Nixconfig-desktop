@@ -6,6 +6,7 @@
     ./packages.nix
     ./programs.nix
     ./noctalia.nix
+    ./luciole.nix
   ];
 
   # ユーザー基本設定
@@ -13,6 +14,7 @@
   home.homeDirectory = "/home/chronotokei";
   home.stateVersion = "26.05";
   programs.home-manager.enable = true;
+  systemd.user.startServices = "sd-switch";
 
   home.sessionVariables = {
     FLAKE = "/home/chronotokei/dotfiles";

@@ -171,4 +171,10 @@
       };
     };
   };
+
+  # KDE Connect (Niri セッションでの自動常駐とトレイ表示)
+  services.kdeconnect = {
+    enable = true;
+    indicator = true;
+  };
 }

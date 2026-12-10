@@ -81,16 +81,13 @@ environment {
     "ELECTRON_OZONE_PLATFORM_HINT" "auto"
 }
 
-// 自動起動はシンプルなままでOKです
-//spawn-at-startup "random-wallpaper"
+// 自動起動（壁紙管理も noctalia-shell に一任）
 spawn-at-startup "noctalia-shell"
 //startup settings
 spawn-at-startup "fcitx5" "-d"
 spawn-at-startup "systemctl" "--user" "import-environment" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
 spawn-at-startup "systemctl" "--user" "restart" "xdg-desktop-portal.service"
 spawn-at-startup "systemctl" "--user" "restart" "xdg-desktop-portal-gtk.service"
-spawn-at-startup "awww-daemon"
-spawn-at-startup "wallpaper-slideshow"
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
@@ -238,11 +235,7 @@ layout {
 }
 
 layer-rule {
-    match namespace="^awww-daemon$"
-    place-within-backdrop true
-}
-layer-rule {
-    match namespace="^noctalia-overview"
+    match namespace="^noctalia-(overview|backdrop)"
     place-within-backdrop true
 }
 layer-rule {
@@ -380,7 +373,9 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Alt+Space hotkey-overlay-title="Run an Application: nofi" { spawn "noctalia-shell" "ipc" "call" "launcher" "toggle";}
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "noctalia-shell" "ipc" "call" "lockScreen" "lock"; }
+    // 起動中の電源ボタン短押しでロック（ロック中・スリープ復帰時は allow-when-locked=false で無視）
+    XF86PowerOff allow-when-locked=false hotkey-overlay-title="Lock the Screen" { spawn "noctalia-shell" "ipc" "call" "lockScreen" "lock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

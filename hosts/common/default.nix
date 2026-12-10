@@ -30,8 +30,8 @@
     package = pkgs.wireshark;
   };
 
-  # Niri 側で disable-power-key-handling を有効化するため、
-  # systemd-logind 側でも短押しによる意図しないシャットダウン・誤爆を防ぐ
+  # Niri 側で disable-power-key-handling を有効化し、XF86PowerOff をロックに割り当てるため
+  # systemd-logind 側での短押し（既定シャットダウン）は無効化する
   services.logind.settings.Login.HandlePowerKey = lib.mkDefault "ignore";
 
   # キーボード配列 (JIS 共通)

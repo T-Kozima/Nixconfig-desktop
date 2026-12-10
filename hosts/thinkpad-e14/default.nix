@@ -10,6 +10,7 @@ in
     ./hardware-configuration.nix
     ../common/default.nix
     ../../modules/nixos/laptop.nix
+    ./kanshi.nix
   ];
 
   networking.hostName = "thinkpad-e14";

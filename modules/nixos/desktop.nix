@@ -60,7 +60,7 @@ let
       HideVirtualKeyboard = "true";
     };
   }).overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
+    installPhase = old.installPhase + ''
       chmod -R u+w $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds
       cp ${../../wallpapers/esther-jiao-B3FyeM21GdA-unsplash.jpg} \
         $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/login.jpg
@@ -85,20 +85,22 @@ in
 
   # XDG Desktop Portal
   # Niri 標準の gnome ポータル（画面共有等）を使いつつ、
-  # FileChooser は Nautilus 不要の gtk ポータルを明示指定してフリーズを防ぐ
+  # FileChooser は Luciole（フォールバックに gtk）を使用する
   xdg.portal = {
     enable = true;
     extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.xdg-desktop-portal-gnome
       pkgs.xdg-desktop-portal-gtk
     ];
     config = {
       niri = {
         default = lib.mkForce [ "gnome" "gtk" ];
-        "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" "gtk" ];
       };
       common = {
         default = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
       };
     };
   };
@@ -109,7 +111,12 @@ in
     wayland.enable = false;
     theme = "sddm-astronaut-theme";
     package = pkgs.kdePackages.sddm;
-    extraPackages = [ sddmTheme ];
+    extraPackages = [
+      sddmTheme
+      pkgs.kdePackages.qtmultimedia
+      pkgs.kdePackages.qtsvg
+      pkgs.kdePackages.qtvirtualkeyboard
+    ];
     settings = {
       Theme = {
         CursorTheme = "Bibata-Modern-Classic";
@@ -154,12 +161,11 @@ in
     # Polkit ポリシー (com.bitwarden.Bitwarden.policy) を /run/current-system/sw/share/polkit-1/actions へ展開するためシステム側で導入
     bitwarden-desktop
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-    awww
     bibata-cursors
     sddmTheme
   ];
 
-  # Thunar の USB 自動マウント・ゴミ箱・リモート FS サポート
+  # Luciole のゴミ箱・USB 自動マウント・リモート FS (SFTP/SMB/WebDAV) サポート
   services.gvfs.enable = true;
   services.udisks2.enable = true;
 
@@ -170,6 +176,9 @@ in
     nssmdns4 = true;
     openFirewall = true;
   };
+
+  # KDE Connect (本体導入 + ファイアウォール TCP/UDP 1714-1764 自動開放)
+  programs.kdeconnect.enable = true;
 
   # Polkit の有効化と、wheel グループによる指紋管理権限の許可
     security.polkit.enable = true;

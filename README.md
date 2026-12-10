@@ -20,7 +20,8 @@ dotfiles/
 │   │   └── btusb-mt7922-3614.patch    # デスクトップ用 Bluetooth パッチ
 │   ├── thinkpad-e14/                  # ThinkPad E14 Gen 8 固有
 │   │   ├── default.nix                # ホスト名・AMD Ryzen AI 設定・Win 時刻ズレ対策
-│   │   └── hardware-configuration.nix # 実機導入時に nixos-generate-config で上書き
+│   │   ├── hardware-configuration.nix # 実機導入時に nixos-generate-config で上書き
+│   │   └── kanshi.nix                 # モニター配置（eDP-1 左 / 外部モニター常時右側）
 │   └── wsl/                           # WSL 固有
 │       └── default.nix                # GUI 不要の WSL 用ホスト設定
 │
@@ -35,7 +36,7 @@ dotfiles/
 │
 └── home/                              # ユーザー環境（Home Manager）
     ├── home.nix                       # デスクトップ / ThinkPad 用ユーザー設定（環境変数・GTK/Qt テーマ・XDG）
-    ├── packages.nix                   # デスクトップ専用の GUI アプリ・Wayland ツール（壁紙スクリプト含む）
+    ├── packages.nix                   # デスクトップ専用の GUI アプリ・Wayland ツール
     ├── programs.nix                   # fish / starship / alacritty / foot / fuzzel の詳細設定
     ├── noctalia.nix                   # Noctalia Shell の Home Manager 設定
     ├── noctalia/settings.json         # Noctalia Shell 設定本体（デスクトップ / ThinkPad 共通）
@@ -63,6 +64,7 @@ dotfiles/
 | ThinkPad の充電上限・省電力・指紋認証・蓋を閉じた動作を変えたい | `modules/nixos/laptop.nix` |
 | ThinkPad だけのハードウェア設定やデュアルブート設定を変えたい | `hosts/thinkpad-e14/default.nix` |
 | デスクトップ PC のモニター配置を変えたい | `hosts/nixos/kanshi.nix` |
+| ThinkPad のモニター配置を変えたい | `hosts/thinkpad-e14/kanshi.nix` |
 | 日本語入力（fcitx5）やロケールを変えたい | `modules/nixos/i18n.nix` |
 | 許可する非自由 / 古いパッケージを追加したい | `modules/nixos/nix.nix` |
 | 新しい外部 Flake や新しい PC を追加したい | `flake.nix` |
