@@ -66,18 +66,18 @@
 
   # フォント
   fonts.packages = with pkgs; [
-    inter
     ibm-plex
-    nerd-fonts.jetbrains-mono
+    nerd-fonts.blex-mono
+    biz-ud-gothic
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
   ];
 
   fonts.fontconfig.defaultFonts = {
-    sansSerif = [ "Inter" "IBM Plex Sans JP" "Noto Sans CJK JP" ];
+    sansSerif = [ "IBM Plex Sans" "BIZ UDPGothic" "BIZ UDGothic" "Noto Sans CJK JP" ];
     serif = [ "IBM Plex Serif" "Noto Serif CJK JP" ];
-    monospace = [ "JetBrainsMono Nerd Font" "IBM Plex Mono" "Noto Sans Mono CJK JP" ];
+    monospace = [ "BlexMono Nerd Font" "IBM Plex Mono" "BIZ UDGothic" "Noto Sans Mono CJK JP" ];
   };
 
   # デスクトップシェル・テーマ・Polkit 連携が必要なパッケージ
@@ -90,7 +90,7 @@
     (catppuccin-sddm.override {
       flavor = "mocha";
       accent = "lavender";
-      font = "Inter";
+      font = "IBM Plex Sans";
       fontSize = "9";
       background = "${../../wallpapers/walls-catppuccin-mocha/dark-waves.jpg}";
       loginBackground = true;

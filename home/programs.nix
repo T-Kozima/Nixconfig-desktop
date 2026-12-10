@@ -34,15 +34,15 @@
 
       font = {
         normal = {
-          family = "JetBrainsMono Nerd Font";
+          family = "BlexMono Nerd Font";
           style = "Regular";
         };
         bold = {
-          family = "JetBrainsMono Nerd Font";
+          family = "BlexMono Nerd Font";
           style = "Bold";
         };
         italic = {
-          family = "JetBrainsMono Nerd Font";
+          family = "BlexMono Nerd Font";
           style = "Italic";
         };
         size = 11.0;
@@ -111,7 +111,7 @@
     enable = true;
     settings = {
       main = {
-        font = "JetBrainsMono Nerd Font:size=11";
+        font = "BlexMono Nerd Font:size=11";
         pad = "14x14 center";
       };
 
@@ -146,7 +146,7 @@
     enable = true;
     settings = {
       main = {
-        font = "Inter:size=13";
+        font = "IBM Plex Sans:size=13";
         terminal = "${pkgs.foot}/bin/foot";
         prompt = "❯ ";
         lines = 10;

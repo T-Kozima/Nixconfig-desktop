@@ -713,9 +713,9 @@
     },
     "ui": {
         "boxBorderEnabled": true,
-        "fontDefault": "Inter",
+        "fontDefault": "IBM Plex Sans",
         "fontDefaultScale": 1,
-        "fontFixed": "JetBrainsMono Nerd Font",
+        "fontFixed": "BlexMono Nerd Font",
         "fontFixedScale": 1,
         "panelBackgroundOpacity": 0.88,
         "panelsAttachedToBar": true,
