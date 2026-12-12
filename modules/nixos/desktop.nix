@@ -145,15 +145,117 @@ in
     ibm-plex
     nerd-fonts.blex-mono
     biz-ud-gothic
+    ipaexfont
+    carlito
+    liberation_ttf
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
   ];
 
-  fonts.fontconfig.defaultFonts = {
-    sansSerif = [ "IBM Plex Sans" "BIZ UDPGothic" "BIZ UDGothic" "Noto Sans CJK JP" ];
-    serif = [ "IBM Plex Serif" "Noto Serif CJK JP" ];
-    monospace = [ "BlexMono Nerd Font" "IBM Plex Mono" "BIZ UDGothic" "Noto Sans Mono CJK JP" ];
+  fonts.fontconfig = {
+    defaultFonts = {
+      sansSerif = [ "IBM Plex Sans" "BIZ UDPGothic" "BIZ UDGothic" "Noto Sans CJK JP" "IPAexGothic" ];
+      serif = [ "IBM Plex Serif" "IPAexMincho" "Noto Serif CJK JP" ];
+      monospace = [ "BlexMono Nerd Font" "IBM Plex Mono" "BIZ UDGothic" "Noto Sans Mono CJK JP" ];
+    };
+
+    # Windows PowerPoint (.pptx) 等で使われる MS 日本語・欧文フォントの代替マッピング
+    localConf = ''
+      <?xml version="1.0"?>
+      <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+      <fontconfig>
+        <!-- ゴシック系 MS フォント -->
+        <alias>
+          <family>Meiryo</family>
+          <prefer><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family><family>IPAexGothic</family></prefer>
+        </alias>
+        <alias>
+          <family>メイリオ</family>
+          <prefer><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family><family>IPAexGothic</family></prefer>
+        </alias>
+        <alias>
+          <family>Meiryo UI</family>
+          <prefer><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family><family>IPAexGothic</family></prefer>
+        </alias>
+        <alias>
+          <family>Yu Gothic</family>
+          <prefer><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family><family>IPAexGothic</family></prefer>
+        </alias>
+        <alias>
+          <family>游ゴシック</family>
+          <prefer><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family><family>IPAexGothic</family></prefer>
+        </alias>
+        <alias>
+          <family>Yu Gothic UI</family>
+          <prefer><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family><family>IPAexGothic</family></prefer>
+        </alias>
+        <alias>
+          <family>YuGothic</family>
+          <prefer><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family><family>IPAexGothic</family></prefer>
+        </alias>
+        <alias>
+          <family>MS PGothic</family>
+          <prefer><family>BIZ UDPGothic</family><family>IPAexGothic</family><family>Noto Sans CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>ＭＳ Ｐゴシック</family>
+          <prefer><family>BIZ UDPGothic</family><family>IPAexGothic</family><family>Noto Sans CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>MS Gothic</family>
+          <prefer><family>BIZ UDGothic</family><family>IPAexGothic</family><family>Noto Sans CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>ＭＳ ゴシック</family>
+          <prefer><family>BIZ UDGothic</family><family>IPAexGothic</family><family>Noto Sans CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>MS UI Gothic</family>
+          <prefer><family>BIZ UDPGothic</family><family>IPAexGothic</family><family>Noto Sans CJK JP</family></prefer>
+        </alias>
+
+        <!-- 明朝系 MS フォント -->
+        <alias>
+          <family>Yu Mincho</family>
+          <prefer><family>IPAexMincho</family><family>Noto Serif CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>游明朝</family>
+          <prefer><family>IPAexMincho</family><family>Noto Serif CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>YuMincho</family>
+          <prefer><family>IPAexMincho</family><family>Noto Serif CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>MS PMincho</family>
+          <prefer><family>IPAexMincho</family><family>Noto Serif CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>ＭＳ Ｐ明朝</family>
+          <prefer><family>IPAexMincho</family><family>Noto Serif CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>MS Mincho</family>
+          <prefer><family>IPAexMincho</family><family>Noto Serif CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>ＭＳ 明朝</family>
+          <prefer><family>IPAexMincho</family><family>Noto Serif CJK JP</family></prefer>
+        </alias>
+
+        <!-- PowerPoint 既定欧文フォント -->
+        <alias>
+          <family>Calibri</family>
+          <prefer><family>Carlito</family><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family></prefer>
+        </alias>
+        <alias>
+          <family>Arial</family>
+          <prefer><family>Liberation Sans</family><family>BIZ UDPGothic</family><family>Noto Sans CJK JP</family></prefer>
+        </alias>
+      </fontconfig>
+    '';
   };
 
   # デスクトップシェル・テーマ・Polkit 連携が必要なパッケージ

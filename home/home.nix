@@ -19,6 +19,7 @@
   home.sessionVariables = {
     FLAKE = "/home/chronotokei/dotfiles";
     EDITOR = "nvim";
+    BROWSER = "zen";
     LANG = "ja_JP.UTF-8";
   };
 
@@ -82,6 +83,18 @@
     ];
     settings = {
       StartupWMClass = "zen";
+    };
+  };
+
+  # デフォルトブラウザを Zen Browser に固定（home/luciole.nix の設定とマージされる）
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "text/html" = [ "zen.desktop" ];
+      "x-scheme-handler/http" = [ "zen.desktop" ];
+      "x-scheme-handler/https" = [ "zen.desktop" ];
+      "x-scheme-handler/about" = [ "zen.desktop" ];
+      "x-scheme-handler/unknown" = [ "zen.desktop" ];
     };
   };
 }
